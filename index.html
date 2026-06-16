@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>南音寻韵 · 世界非遗南音文化传承</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Serif SC', sans-serif;
+            background-color: #fefaf5;
+            color: #2c2418;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* 主色调：南音朱砂红、古纸米白、檀木棕 */
+        :root {
+            --nanyin-red: #b23c2c;
+            --nanyin-red-light: #d65c48;
+            --paper-white: #fffaf3;
+            --wood-dark: #5a3e2b;
+            --wood-light: #8b694c;
+            --ink-grey: #3e3a35;
+            --border-gold: #e4c9a7;
+        }
+
+        /* 容器 */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background: var(--paper-white);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(2px);
+            border-bottom: 1px solid rgba(180, 130, 80, 0.2);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            flex-wrap: wrap;
+        }
+        .logo h1 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--nanyin-red);
+        }
+        .logo p {
+            font-size: 0.75rem;
+            color: var(--wood-light);
+            letter-spacing: 1px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--wood-dark);
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+        .nav-links a:hover {
+            color: var(--nanyin-red);
+            border-bottom: 2px solid var(--nanyin-red);
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--wood-dark);
+        }
+
+        /* 通用板块样式 */
+        section {
+            padding: 70px 0;
+            border-bottom: 1px solid #f0e3d4;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 48px;
+            font-family: 'Noto Serif SC', serif;
+            color: var(--wood-dark);
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--nanyin-red);
+            border-radius: 2px;
+        }
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 32px;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            border: 1px solid #f0e2d2;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 30px rgba(0, 0, 0, 0.1);
+        }
+        .card-img {
+            height: 180px;
+            background: #e9dfd1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: var(--wood-light);
+        }
+        .card-content {
+            padding: 20px;
+        }
+        .card-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: var(--nanyin-red);
+        }
+        .card-content p {
+            color: #5b4b38;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+        .badge {
+            background: #f7ede2;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            color: var(--wood-dark);
+            display: inline-block;
+        }
+        .btn-sm {
+            background: transparent;
+            border: 1px solid var(--nanyin-red);
+            padding: 6px 16px;
+            border-radius: 40px;
+            color: var(--nanyin-red);
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 12px;
+            display: inline-block;
+            font-size: 0.8rem;
+        }
+        .btn-sm:hover {
+            background: var(--nanyin-red);
+            color: white;
+        }
+
+        /* 分享专区 三个子板块 */
+        .share-subgrid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .share-block {
+            flex: 1;
+            background: #fff7ef;
+            border-radius: 28px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #f0e0cf;
+        }
+        .share-block h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            border-left: 4px solid var(--nanyin-red);
+            padding-left: 16px;
+        }
+        .track-item, .resource-item {
+            padding: 12px 0;
+            border-bottom: 1px dashed #eedbcb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .price {
+            color: var(--nanyin-red);
+            font-weight: bold;
+        }
+        .btn-outline {
+            background: none;
+            border: 1px solid var(--wood-light);
+            padding: 4px 12px;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+
+        /* MV专区  */
+        .mv-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+            margin-top: 20px;
+        }
+        .mv-card {
+            background: #fef5ea;
+            border-radius: 24px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .mv-thumb {
+            background: #cbb995;
+            height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        /* 论坛样式 */
+        .forum-list {
+            background: #fff8f0;
+            border-radius: 28px;
+            padding: 20px;
+        }
+        .forum-post {
+            padding: 16px 0;
+            border-bottom: 1px solid #eedbcb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .post-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        .post-meta {
+            color: #8b694c;
+            font-size: 0.8rem;
+        }
+
+        /* 页脚 */
+        .footer {
+            background: #2e261d;
+            color: #d4c3b0;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        /* 响应式 */
+        @media (max-width: 880px) {
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 12px;
+                margin-top: 16px;
+                text-align: center;
+                padding: 16px 0;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .share-subgrid {
+                flex-direction: column;
+            }
+        }
+        button, .btn-sm, .btn-outline {
+            background: none;
+            font-family: inherit;
+        }
+        i, .fas, .far {
+            margin-right: 6px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-container container">
+        <div class="logo">
+            <h1>南音寻韵</h1>
+            <p>· 世界非遗 · 千年雅乐</p>
+        </div>
+        <div class="menu-toggle" id="mobileMenu">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#instruments">乐器介绍</a></li>
+            <li><a href="#musiczone">乐曲专区</a></li>
+            <li><a href="#materialMV">素材MV</a></li>
+            <li><a href="#cultural">文创专区</a></li>
+            <li><a href="#sharezone">分享专区</a></li>
+            <li><a href="#forum">非遗论坛</a></li>
+            <li><a href="#creation">非遗创作</a></li>
+            <li><a href="#origin">原素材</a></li>
+            <li><a href="#recreate">再创作</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <!-- 乐器介绍 -->
+    <section id="instruments">
+        <div class="container">
+            <h2 class="section-title">🪕 南音乐器 · 四管之上</h2>
+            <div class="grid-cards">
+                <div class="card-img">
+    <img src="pipaxiang.jpg" alt="南音琵琶" style="width:100%; height:100%; object-fit:cover;">
+</div><div class="card-content"><h3>南音琵琶</h3><p>曲项琵琶，横抱弹奏，音色古雅，南音“上四管”之魂。</p><span class="badge">主奏乐器</span></div></div>
+                <div class="card"><div class="card-img"><i class="fas fa-drumstick-bite"></i></div><div class="card-content"><h3>洞箫</h3><p>十目九节，尺八遗韵，苍凉悠远，与琵琶相和成韵。</p><span class="badge">管乐之君</span></div></div>
+                <div class="card"><div class="card-img"><i class="fas fa-music"></i></div><div class="card-content"><h3>三弦</h3><p>音色浑厚，中音骨干，增添古朴厚重感。</p><span class="badge">弹拨中坚</span></div></div>
+                <div class="card"><div class="card-img"><i class="fas fa-drum"></i></div><div class="card-content"><h3>二弦 & 拍板</h3><p>二弦高亢明亮，拍板掌控节奏，营造声腔韵律。</p><span class="badge">节奏灵魂</span></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 乐曲专区 -->
+    <section id="musiczone">
+        <div class="container">
+            <h2 class="section-title">🎵 乐曲专区 · 南音古谱</h2>
+            <div class="grid-cards">
+                <div class="card"><div class="card-img"><i class="fas fa-headphones"></i></div><div class="card-content"><h3>《梅花操》</h3><p>四大名谱之一，借物咏志，傲雪凌霜。</p><button class="btn-sm" onclick="alert('试听演示：南音《梅花操》片段，传承千年风骨')">试听片段</button></div></div>
+                <div class="card"><div class="card-img"><i class="fas fa-leaf"></i></div><div class="card-content"><h3>《走马》</h3><p>八骏奔腾，节奏明快，传统“十三套”经典。</p><button class="btn-sm" onclick="alert('《走马》经典管弦，展现南音武曲气韵')">了解更多</button></div></div>
+                <div class="card"><div class="card-img"><i class="fas fa-cloud-moon"></i></div><div class="card-content"><h3>《四时景》</h3><p>春夏秋冬，四季景致，优雅细腻。</p><button class="btn-sm" onclick="alert('四时之景，南音美学极致')">赏析</button></div></div>
+                <div class="card"><div class="card-img"><i class="fas fa-feather-alt"></i></div><div class="card-content"><h3>《趁赏花灯》</h3><p>指套名曲，元宵佳景，曲调婉转。</p><button class="btn-sm" onclick="alert('经典指套《趁赏花灯》，弦管雅奏')">聆听</button></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 素材MV专区 + MV视频等 -->
+    <section id="materialMV">
+        <div class="container">
+            <h2 class="section-title">🎬 素材 MV · 影音典藏</h2>
+            <div class="mv-wrapper">
+                <div class="mv-card" onclick="alert('南音《百鸟归巢》演出实况，丝竹相和')"><div class="mv-thumb"><i class="fas fa-play-circle fa-3x"></i></div><div class="card-content"><h3>南音古乐《百鸟归巢》</h3><p>央视春晚同款，南音新声，MV实景</p><span class="badge">高清视频</span></div></div>
+                <div class="mv-card" onclick="alert('南音与梨园戏跨界MV《昭君出塞》')"><div class="mv-thumb"><i class="fas fa-video fa-3x"></i></div><div class="card-content"><h3>《昭君出塞》跨界MV</h3><p>融合梨园戏影，南音唱腔，沉浸视听</p><span class="badge">原创MV</span></div></div>
+                <div class="mv-card" onclick="alert('非遗南音记录片：泉州府文庙南音专场')"><div class="mv-thumb"><i class="fas fa-film fa-3x"></i></div><div class="card-content"><h3>南音纪录片 · 指尖传承</h3><p>幕后素材，艺术家访谈，珍贵影像</p><span class="badge">素材资源</span></div></div>
+                <div class="mv-card" onclick="alert('免费教学MV：南音指法基础')"><div class="mv-thumb"><i class="fas fa-chalkboard-user fa-3x"></i></div><div class="card-content"><h3>【免费专区】入门指法MV</h3><p>琵琶/洞箫基础教学视频素材</p><span class="badge">免费开放</span></div></div>
+            </div>
+            <p style="margin-top: 20px; text-align: center; font-style: italic; color: #7a5a44;"><i class="fas fa-music"></i> 更多高清MV及原始素材可前往“素材下载”板块获取</p>
+        </div>
+    </section>
+
+    <!-- 文创专区 · 独创文创产品 -->
+    <section id="cultural">
+        <div class="container">
+            <h2 class="section-title">🏺 文创专区 · 独创南音雅物</h2>
+            <div class="grid-cards">
+                <div class="card"><div class="card-img"><i class="fas fa-mug-hot"></i></div><div class="card-content"><h3>「梅花操」汝窑盖杯</h3><p>工尺谱纹样，温润釉色，限量独创</p><span class="badge">¥168</span><button class="btn-sm" onclick="alert('南音文创纪念品，匠心设计')">了解详情</button></div></div>
+                <div class="card"><div class="card-img"><i class="fas fa-scroll"></i></div><div class="card-content"><h3>南音指谱丝绸卷轴</h3><p>手工仿古《趁赏花灯》工尺谱，收藏馈赠</p><span class="badge">¥328</span><button class="btn-sm" onclick="alert('独创非遗文创，保留完整古谱')">预览</button></div></div>
+                <div class="card"><div class="card-img"><i class="fas fa-palette"></i></div><div class="card-content"><h3>南音乐器胸针礼盒</h3><p>琵琶·洞箫迷你徽章，独创设计，雅致随身</p><span class="badge">¥89</span><button class="btn-sm" onclick="alert('佩戴千年雅乐，独创胸针')">购买意向</button></div></div>
+                <div class="card"><div class="card-img"><i class="fas fa-book-open"></i></div><div class="card-content"><h3>《南音遗韵》艺术手账</h3><p>内含南音知识，原始素材插画，限量编号</p><span class="badge">独创文创</span><button class="btn-sm" onclick="alert('手账套装含MV二维码，一触即赏')">预购</button></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 分享专区 (好曲分享、免费专区、付费专区) -->
+    <section id="sharezone">
+        <div class="container">
+            <h2 class="section-title">📢 分享专区 · 同赏南音</h2>
+            <div class="share-subgrid">
+                <div class="share-block"><h3><i class="fas fa-heart"></i> 好曲分享</h3>
+                    <div class="track-item"><span>《元宵十五》 · 陈三五娘选段</span><i class="fas fa-play-circle" style="color:#b23c2c; cursor:pointer;" onclick="alert('播放南音名曲《元宵十五》')"></i></div>
+                    <div class="track-item"><span>《因送哥嫂》 · 传统指套</span><i class="fas fa-play-circle" style="color:#b23c2c; cursor:pointer;" onclick="alert('《因送哥嫂》经典曲韵')"></i></div>
+                    <div class="track-item"><span>《共君断约》 · 南音散曲</span><i class="fas fa-play-circle" style="color:#b23c2c; cursor:pointer;" onclick="alert('细腻缠绵 南音魅力')"></i></div>
+                    <div class="track-item"><span>《一路行》 · 新编南音</span><i class="fas fa-play-circle" style="color:#b23c2c; cursor:pointer;" onclick="alert('创新南音作品分享')"></i></div>
+                </div>
+                <div class="share-block"><h3><i class="fas fa-gift"></i> 免费专区</h3>
+                    <div class="resource-item"><span>📄 南音工尺谱《梅花操》PDF</span><button class="btn-outline" onclick="alert('免费下载工尺谱资源，尊重非遗共享')">免费领取</button></div>
+                    <div class="resource-item"><span>🎧 南音基础唱腔音频包</span><button class="btn-outline" onclick="alert('免费音频助力南音学习')">下载</button></div>
+                    <div class="resource-item"><span>📺 南音指法教学完整视频</span><button class="btn-outline" onclick="alert('来自非遗传承人公益课')">在线观看</button></div>
+                </div>
+                <div class="share-block"><h3><i class="fas fa-star-of-life"></i> 付费专区</h3>
+                    <div class="resource-item"><span>🎓 南音名师精讲系列(10节)</span><span class="price">¥199</span><button class="btn-outline" onclick="alert('系统课程+乐谱礼包')">购买</button></div>
+                    <div class="resource-item"><span>💿 南音黑胶典藏Hi-Res专辑</span><span class="price">¥128</span><button class="btn-outline" onclick="alert('母带级音质+独家MV')">支持</button></div>
+                    <div class="resource-item"><span>🏷️ 原创南音数字藏品·限量乐谱NFT</span><span class="price">¥399</span><button class="btn-outline" onclick="alert('数字文创+实体证书')">收藏</button></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 非遗音乐论坛 -->
+    <section id="forum">
+        <div class="container">
+            <h2 class="section-title">📖 非遗音乐论坛 · 弦友共话</h2>
+            <div class="forum-list">
+                <div class="forum-post"><div><span class="post-title">🎋 泉州南音如何吸引年轻传承人？</span><div class="post-meta">回复 12 · 昨日热议</div></div><button class="btn-sm" onclick="alert('进入论坛讨论：分享你的见解')">参与讨论</button></div>
+                <div class="forum-post"><div><span class="post-title">🎵 工尺谱数字化保护与创新</span><div class="post-meta">回复 8 · 精华帖</div></div><button class="btn-sm" onclick="alert('探讨南音原素材数字化再创作')">查看</button></div>
+                <div class="forum-post"><div><span class="post-title">🏮 南音与当代戏曲、流行跨界案例征集</span><div class="post-meta">回复 24 · 热门</div></div><button class="btn-sm" onclick="alert('分享跨界再创作作品')">交流</button></div>
+                <div class="forum-post"><div><span class="post-title">🎶 非遗音乐创作大赛公告 | 南音新声</span><div class="post-meta">官方活动 · 奖金征曲</div></div><button class="btn-sm" onclick="alert('2026南音创作大赛启动！')">投稿</button></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 非遗音乐创作 -->
+    <section id="creation">
+        <div class="container">
+            <h2 class="section-title">✨ 非遗音乐创作 · 古韵新生</h2>
+            <div class="grid-cards">
+                <div class="card"><div class="card-img"><i class="fas fa-waveform"></i></div><div class="card-content"><h3>电子南音《刺桐幻梦》</h3><p>将南音腔韵与氛围电子融合，新晋非遗创新作品</p><button class="btn-sm" onclick="alert('原创电子南音试听')">试听创作</button></div></div>
+                <div class="card"><div class="card-img"><i class="fas fa-hands-clapping"></i></div><div class="card-content"><h3>南音室内乐《丝路南音》</h3><p>泉州南音乐团委约创作，中西器乐交织</p><button class="btn-sm" onclick="alert('探索南音当代室内乐')">了解创作背景</button></div></div>
+                <div class="card"><div class="card-img"><i class="fas fa-guitar"></i></div><div class="card-content"><h3>南音摇滚 · 阮厝的歌</h3><p>年轻乐队改编《梅花操》摇滚版，火爆b站</p><button class="btn-sm" onclick="alert('非遗创作新浪潮，授权翻创')">欣赏片段</button></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 原素材区域 -->
+    <section id="origin">
+        <div class="container">
+            <h2 class="section-title">📜 原素材 · 南音母本库</h2>
+            <div class="grid-cards">
+                <div class="card"><div class="card-img"><i class="fas fa-file-alt"></i></div><div class="card-content"><h3>工尺谱原稿扫描件</h3><p>清代南音手抄谱《指谱大全》数字化原素材</p><button class="btn-sm" onclick="alert('高清原素材仅用于学术研究')">阅览样本</button></div></div>
+                <div class="card"><div class="card-img"><i class="fas fa-microphone-alt"></i></div><div class="card-content"><h3>1950s南音老录音</h3><p>珍贵田野录音: 南音前辈口传曲韵</p><button class="btn-sm" onclick="alert('历史音频原素材，非遗档案')">试听片段</button></div></div>
+                <div class="card"><div class="card-img"><i class="fas fa-images"></i></div><div class="card-content"><h3>泉州南音社老照片集</h3><p>民国至80年代演出纪实，服饰与乐器变迁</p><button class="btn-sm" onclick="alert('影像素材共享计划')">浏览</button></div></div>
+                <div class="card"><div class="card-img"><i class="fas fa-database"></i></div><div class="card-content"><h3>南音原始曲库WAV</h3><p>无损格式经典曲目录音，供再创作使用</p><button class="btn-sm" onclick="alert('版权授权请联系非遗中心')">申请素材</button></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 再创作区域 -->
+    <section id="recreate">
+        <div class="container">
+            <h2 class="section-title">🔄 再创作 · 南音新声场</h2>
+            <div class="grid-cards">
+                <div class="card"><div class="card-img"><i class="fas fa-chart-line"></i></div><div class="card-content"><h3>AI南音生成 · 工尺谱续写</h3><p>基于LSTM生成南音旋律，人机共创实验</p><button class="btn-sm" onclick="alert('开源项目：AI南音再创')">体验DEMO</button></div></div>
+                <div class="card"><div class="card-img"><i class="fas fa-globe"></i></div><div class="card-content"><h3>南音XR沉浸式演出</h3><p>南音+虚拟现实 再创跨界现场</p><button class="btn-sm" onclick="alert('元宇宙南音馆抢先预约')">预约互动</button></div></div>
+                <div class="card"><div class="card-img"><i class="fas fa-bezier-curve"></i></div><div class="card-content"><h3>南音视觉化 · 动态工尺谱</h3><p>新媒体艺术家再创作，音画实时交互</p><button class="btn-sm" onclick="alert('动态图谱与南音合鸣')">观看再创作品</button></div></div>
+                <div class="card"><div class="card-img"><i class="fas fa-charging-station"></i></div><div class="card-content"><h3>南音电音Remix企划</h3><p>年轻制作人再混音《走马》Trap版</p><button class="btn-sm" onclick="alert('再创作授权计划启动')">收听完整版</button></div></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p><i class="fas fa-fingerprint"></i> 南音寻韵 · 守护千年雅乐 | 世界非物质文化遗产南音 传承数字平台</p>
+        <p style="margin-top: 12px; font-size: 0.8rem;">所有素材、文创、MV及论坛内容旨在弘扬南音文化，部分为展示示意</p>
+        <p style="margin-top: 6px;"><i class="fas fa-envelope"></i> nanyin@yayue.com &nbsp;|&nbsp; 合作联系 &nbsp;|&nbsp; 非遗传承计划</p>
+    </div>
+</footer>
+
+<script>
+    // 移动端菜单切换
+    const menuBtn = document.getElementById('mobileMenu');
+    const navLinks = document.getElementById('navLinks');
+    if(menuBtn){
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    }
+    // 平滑滚动并收起移动菜单
+    document.querySelectorAll('.nav-links a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if(href && href.startsWith('#')){
+                e.preventDefault();
+                const targetId = href.substring(1);
+                const target = document.getElementById(targetId);
+                if(target){
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    if(navLinks.classList.contains('active')) navLinks.classList.remove('active');
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
